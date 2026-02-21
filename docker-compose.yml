@@ -1,0 +1,54 @@
+services:
+  rbi-server:
+    build: ./rbi-server
+    container_name: rbi-server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./shared-data:/shared-data
+    environment:
+      - DATABASE_PATH=/shared-data/trades.db
+      - FLASK_ENV=production
+    networks:
+      - compliance-net
+    restart: unless-stopped
+
+  bank-a:
+    build: ./bank-a
+    container_name: bank-a
+    ports:
+      - "8001:8001"
+    environment:
+      - RBI_API_URL=http://rbi-server:5000
+      - SHARED_DATA_DIR=/shared-data
+      - BANK_PORT=8001
+      - DEBUG=false
+    volumes:
+      - ./shared-data:/shared-data
+    depends_on:
+      - rbi-server
+    networks:
+      - compliance-net
+    restart: unless-stopped
+
+  bank-b:
+    build: ./bank-b
+    container_name: bank-b
+    ports:
+      - "8002:8002"
+    environment:
+      - RBI_API_URL=http://rbi-server:5000
+      - SHARED_DATA_DIR=/shared-data
+      - BANK_PORT=8002
+      - DEBUG=false
+    volumes:
+      - ./shared-data:/shared-data
+    depends_on:
+      - rbi-server
+    networks:
+      - compliance-net
+    restart: unless-stopped
+
+networks:
+  compliance-net:
+    driver: bridge

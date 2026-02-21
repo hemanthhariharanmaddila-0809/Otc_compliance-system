@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank B - Trade Portal | RBI UTI Compliance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 24px; font-weight: bold;
+        }
+        .logo-text h1 { font-size: 24px; color: #333; margin-bottom: 3px; }
+        .logo-text p { color: #666; font-size: 13px; }
+        .user-section { display: flex; align-items: center; gap: 20px; }
+        .lei-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white; padding: 10px 20px; border-radius: 50px;
+            font-family: monospace; font-size: 13px; font-weight: 600;
+        }
+        .logout-btn {
+            background: #dc2626; color: white; border: none;
+            padding: 10px 25px; border-radius: 50px;
+            cursor: pointer; font-weight: 600; text-decoration: none;
+        }
+        
+        .main-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .nav-tabs {
+            border-bottom: none;
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-tabs-left { display: flex; list-style: none; margin: 0; padding: 0; }
+        .nav-tabs .nav-link {
+            border: none; padding: 15px 25px; font-weight: 600; color: #666;
+            border-radius: 15px 15px 0 0; margin-right: 5px; position: relative;
+            cursor: pointer; text-decoration: none;
+        }
+        .nav-tabs .nav-link.active {
+            background: white; color: #667eea; border-bottom: 3px solid #667eea;
+        }
+        .nav-tabs .nav-link:hover { background: white; color: #667eea; }
+        .badge-count {
+            background: #dc2626; color: white; padding: 2px 8px;
+            border-radius: 10px; font-size: 12px; margin-left: 8px;
+        }
+        .refresh-btn {
+            background: #667eea; color: white; border: none;
+            padding: 8px 16px; border-radius: 8px; cursor: pointer;
+            font-size: 13px;
+        }
+        .refresh-btn:hover { background: #5a6fd6; }
+        
+        .tab-content { padding: 30px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        
+        .trade-form { max-width: 700px; }
+        .form-label { font-weight: 600; color: #333; margin-bottom: 8px; }
+        .form-control, .form-select {
+            padding: 12px 16px; border: 2px solid #e0e0e0;
+            border-radius: 12px; margin-bottom: 20px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .checkbox-group {
+            display: flex; gap: 30px; margin: 20px 0;
+            padding: 15px; background: #f8f9fa; border-radius: 12px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none; padding: 14px 40px; border-radius: 12px;
+            font-size: 16px; font-weight: 600; width: 100%;
+        }
+        .btn-primary:hover { opacity: 0.9; }
+        
+        .trade-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .trade-table th {
+            background: #f8f9fa; padding: 15px; text-align: left;
+            font-weight: 600; color: #10b981;
+        }
+        .trade-table td { padding: 15px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        .trade-table tr:hover { background: #f8f9fa; }
+        
+        .status-badge {
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-accepted { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        
+        .btn-accept {
+            background: #10b981; color: white; border: none;
+            padding: 8px 16px; border-radius: 8px; cursor: pointer;
+            font-size: 13px; font-weight: 600; margin-right: 8px;
+        }
+        .btn-accept:hover { background: #059669; }
+        .btn-reject {
+            background: #dc2626; color: white; border: none;
+            padding: 8px 16px; border-radius: 8px; cursor: pointer;
+            font-size: 13px; font-weight: 600;
+        }
+        .btn-reject:hover { background: #b91c1c; }
+        
+        .uti-display {
+            background: #1e293b; color: #00ff88;
+            padding: 10px 14px; border-radius: 8px;
+            font-family: monospace; font-size: 12px; word-break: break-all;
+        }
+        
+        .empty-state { text-align: center; padding: 50px; color: #999; }
+        .empty-state i { font-size: 48px; margin-bottom: 15px; color: #ddd; }
+        
+        .alert-success { background: #d4edda; border: none; border-radius: 12px; padding: 20px; color: #155724; }
+        .alert-error { background: #f8d7da; border: none; border-radius: 12px; padding: 20px; color: #721c24; }
+        .alert-info { background: #cff4fc; border: none; border-radius: 12px; padding: 20px; color: #055160; }
+        
+        .loading-spinner { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area">
+                    <div class="logo-icon">BB</div>
+                    <div class="logo-text">
+                        <h1>Bank B - Trade Portal</h1>
+                    <p>RBI UTI Compliance System</p>
+                </div>
+            </div>
+            <div class="user-section">
+                <div class="lei-badge"><i class="fas fa-building me-2"></i>{{ lei }}</div>
+                <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="nav-tabs">
+                <div class="nav-tabs-left">
+                    <a class="nav-link active" data-tab="initiate">
+                        <i class="fas fa-plus-circle me-2"></i>Initiate Trade
+                    </a>
+                    <a class="nav-link" data-tab="outgoing" onclick="loadOutgoing()">
+                        <i class="fas fa-paper-plane me-2"></i>Outgoing
+                        <span id="outgoingBadge" class="badge-count" style="display:none">0</span>
+                    </a>
+                    <a class="nav-link" data-tab="incoming" onclick="loadIncoming()">
+                        <i class="fas fa-inbox me-2"></i>Incoming
+                        <span id="incomingBadge" class="badge-count" style="display:none">0</span>
+                    </a>
+                    <a class="nav-link" data-tab="confirmed" onclick="loadConfirmed()">
+                        <i class="fas fa-check-circle me-2"></i>Confirmed
+                        <span id="confirmedBadge" class="badge-count" style="display:none">0</span>
+                    </a>
+                </div>
+                <button class="refresh-btn" onclick="refreshAll()">
+                    <i class="fas fa-sync-alt me-1"></i> Refresh
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="initiate">
+                    <div class="trade-form">
+                        <h4 class="mb-4"><i class="fas fa-file-signature me-2"></i>New Trade Request</h4>
+                        <form id="initiateForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Counterparty LEI</label>
+                                    <input type="text" class="form-control" id="counterpartyLei" 
+                                           placeholder="Enter 20-character LEI" maxlength="20" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Asset Class</label>
+                                    <select class="form-select" id="assetClass">
+                                        <option>Interest Rate</option>
+                                        <option>Foreign Exchange</option>
+                                        <option>Credit</option>
+                                        <option>Equity</option>
+                                        <option>Commodity</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Amount (Optional)</label>
+                                    <input type="number" class="form-control" id="amount" placeholder="0.00" step="0.01">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Platform</label>
+                                    <select class="form-select" id="platform">
+                                        <option value="OTC">OTC</option>
+                                        <option value="ETP">ETP</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Your Role</label>
+                                    <select class="form-select" id="role">
+                                        <option value="creator">Creator (Initiator)</option>
+                                        <option value="receiver">Receiver (Responder)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="isCleared">
+                                    <label class="form-check-label" for="isCleared">
+                                        <i class="fas fa-university me-1"></i>Cleared through CCP
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="isCrossBorder">
+                                    <label class="form-check-label" for="isCrossBorder">
+                                        <i class="fas fa-globe me-1"></i>Cross-Border
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Initiate Trade Request
+                            </button>
+                        </form>
+                        <div id="initiateResult" class="mt-3"></div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="outgoing">
+                    <h4 class="mb-4"><i class="fas fa-paper-plane me-2"></i>Outgoing Trade Requests</h4>
+                    <div id="outgoingContent"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div></div>
+                </div>
+
+                <div class="tab-pane" id="incoming">
+                    <h4 class="mb-4"><i class="fas fa-inbox me-2"></i>Incoming Trade Requests</h4>
+                    <div id="incomingContent"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div></div>
+                </div>
+
+                <div class="tab-pane" id="confirmed">
+                    <h4 class="mb-4"><i class="fas fa-check-circle me-2"></i>Confirmed Trades with UTI</h4>
+                    <div id="confirmedContent"><div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const lei = '{{ lei }}';
+        
+        // Tab switching
+        document.querySelectorAll('.nav-link[data-tab]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tabId = this.getAttribute('data-tab');
+                
+                // Update active tab link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide content
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Load outgoing trades
+        async function loadOutgoing() {
+            try {
+                const res = await fetch('/api/outgoing-trades');
+                const data = await res.json();
+                const container = document.getElementById('outgoingContent');
+                
+                if (data.trades && data.trades.length > 0) {
+                    let html = '<div class="table-responsive"><table class="trade-table"><thead><tr>' +
+                        '<th>Date</th><th>Counterparty</th><th>Asset Class</th><th>Platform</th><th>Status</th><th>UTI</th></tr></thead><tbody>';
+                    
+                    data.trades.forEach(trade => {
+                        html += '<tr>' +
+                            '<td>' + trade.created_at + '</td>' +
+                            '<td><code>' + trade.counterparty_lei + '</code></td>' +
+                            '<td>' + trade.asset_class + '</td>' +
+                            '<td>' + trade.platform + '</td>' +
+                            '<td><span class="status-badge status-' + trade.status.toLowerCase() + '">' + trade.status + '</span></td>' +
+                            '<td>' + (trade.uti ? '<div class="uti-display">' + trade.uti + '</div>' : '<span class="text-muted">Pending</span>') + '</td>' +
+                            '</tr>';
+                    });
+                    html += '</tbody></table></div>';
+                    container.innerHTML = html;
+                    
+                    document.getElementById('outgoingBadge').textContent = data.trades.length;
+                    document.getElementById('outgoingBadge').style.display = 'inline';
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-paper-plane"></i><p>No outgoing trade requests</p></div>';
+                    document.getElementById('outgoingBadge').style.display = 'none';
+                }
+            } catch (err) {
+                document.getElementById('outgoingContent').innerHTML = '<div class="alert alert-error">Error loading trades</div>';
+            }
+        }
+        
+        // Load incoming trades
+        async function loadIncoming() {
+            try {
+                const res = await fetch('/api/incoming-trades');
+                const data = await res.json();
+                const container = document.getElementById('incomingContent');
+                
+                if (data.trades && data.trades.length > 0) {
+                    let html = '<div class="table-responsive"><table class="trade-table"><thead><tr>' +
+                        '<th>Date</th><th>From</th><th>Asset Class</th><th>Platform</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+                    
+                    data.trades.forEach(trade => {
+                        html += '<tr>' +
+                            '<td>' + trade.created_at + '</td>' +
+                            '<td><code>' + trade.initiator_lei + '</code></td>' +
+                            '<td>' + trade.asset_class + '</td>' +
+                            '<td>' + trade.platform + '</td>' +
+                            '<td><span class="status-badge status-' + trade.status.toLowerCase() + '">' + trade.status + '</span></td>' +
+                            '<td><button class="btn-accept" onclick="acceptTrade(\'' + trade.trade_uuid + '\')"><i class="fas fa-check me-1"></i>Accept</button>' +
+                            '<button class="btn-reject" onclick="rejectTrade(\'' + trade.trade_uuid + '\')"><i class="fas fa-times me-1"></i>Reject</button></td>' +
+                            '</tr>';
+                    });
+                    html += '</tbody></table></div>';
+                    container.innerHTML = html;
+                    
+                    document.getElementById('incomingBadge').textContent = data.trades.length;
+                    document.getElementById('incomingBadge').style.display = 'inline';
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No incoming trade requests</p></div>';
+                    document.getElementById('incomingBadge').style.display = 'none';
+                }
+            } catch (err) {
+                document.getElementById('incomingContent').innerHTML = '<div class="alert alert-error">Error loading trades</div>';
+            }
+        }
+        
+        // Load confirmed trades
+        async function loadConfirmed() {
+            try {
+                const res = await fetch('/api/confirmed-trades');
+                const data = await res.json();
+                const container = document.getElementById('confirmedContent');
+                
+                if (data.trades && data.trades.length > 0) {
+                    let html = '<div class="table-responsive"><table class="trade-table"><thead><tr>' +
+                        '<th>Date</th><th>Counterparty</th><th>Asset Class</th><th>Platform</th><th>UTI</th></tr></thead><tbody>';
+                    
+                    data.trades.forEach(trade => {
+                        const counterparty = trade.initiator_lei === lei ? trade.counterparty_lei : trade.initiator_lei;
+                        html += '<tr>' +
+                            '<td>' + trade.updated_at + '</td>' +
+                            '<td><code>' + counterparty + '</code></td>' +
+                            '<td>' + trade.asset_class + '</td>' +
+                            '<td>' + trade.platform + '</td>' +
+                            '<td><div class="uti-display">' + trade.uti + '</div></td>' +
+                            '</tr>';
+                    });
+                    html += '</tbody></table></div>';
+                    container.innerHTML = html;
+                    
+                    document.getElementById('confirmedBadge').textContent = data.trades.length;
+                    document.getElementById('confirmedBadge').style.display = 'inline';
+                } else {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No confirmed trades yet</p></div>';
+                    document.getElementById('confirmedBadge').style.display = 'none';
+                }
+            } catch (err) {
+                document.getElementById('confirmedContent').innerHTML = '<div class="alert alert-error">Error loading trades</div>';
+            }
+        }
+        
+        // Refresh all tables
+        function refreshAll() {
+            loadOutgoing();
+            loadIncoming();
+            loadConfirmed();
+        }
+        
+        // Handle initiate trade form
+        document.getElementById('initiateForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const trade = {
+                counterparty_lei: document.getElementById('counterpartyLei').value,
+                asset_class: document.getElementById('assetClass').value,
+                amount: parseFloat(document.getElementById('amount').value) || 0,
+                platform: document.getElementById('platform').value,
+                role: document.getElementById('role').value,
+                is_cleared: document.getElementById('isCleared').checked,
+                is_cross_border: document.getElementById('isCrossBorder').checked
+            };
+            
+            const resultDiv = document.getElementById('initiateResult');
+            resultDiv.innerHTML = '<div class="alert alert-info"><i class="fas fa-spinner fa-spin me-2"></i>Submitting trade request...</div>';
+            
+            try {
+                const res = await fetch('/api/initiate-trade', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(trade)
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    resultDiv.innerHTML = '<div class="alert alert-success">' +
+                        '<i class="fas fa-check-circle me-2"></i>' + data.message + '</div>';
+                    document.getElementById('initiateForm').reset();
+                    
+                    // Switch to outgoing tab
+                    setTimeout(() => {
+                        document.querySelector('[data-tab="outgoing"]').click();
+                    }, 1500);
+                } else {
+                    throw new Error(data.detail || 'Failed to initiate trade');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="alert alert-error">' +
+                    '<i class="fas fa-exclamation-circle me-2"></i>' + error.message + '</div>';
+            }
+        });
+        
+        // Accept trade
+        async function acceptTrade(tradeUuid) {
+            if (!confirm('Are you sure you want to accept this trade? UTI will be generated.')) return;
+            
+            try {
+                const res = await fetch('/api/accept-trade', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trade_uuid: tradeUuid })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    alert('Trade accepted! UTI: ' + (data.trade?.uti || 'Pending'));
+                    loadIncoming();
+                    loadConfirmed();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to accept trade'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+        
+        // Reject trade
+        async function rejectTrade(tradeUuid) {
+            if (!confirm('Are you sure you want to reject this trade?')) return;
+            
+            try {
+                const res = await fetch('/api/reject-trade', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ trade_uuid: tradeUuid })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    alert('Trade rejected');
+                    loadIncoming();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to reject trade'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

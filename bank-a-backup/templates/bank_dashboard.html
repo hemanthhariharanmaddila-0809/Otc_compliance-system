@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User 1 – Corporate Trade Desk | RBI UTI Reporting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lei-display {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            border: 1px solid #d0d0d0;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .left-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .right-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quick-action-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f0f0f0, #ffffff);
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .quick-action-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            border-color: transparent;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .panel-header h2 {
+            color: #333;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .panel-header .date {
+            color: #666;
+            font-size: 15px;
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .waterfall-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 5px solid #ff9933;
+        }
+
+        .waterfall-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .waterfall-section h3::before {
+            content: '???';
+            font-size: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .response-card {
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            margin-top: 25px;
+            display: none;
+            animation: slideUp 0.5s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .response-card.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: block;
+        }
+
+        .response-card.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            display: block;
+        }
+
+        .uti-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .uti-value {
+            font-size: 18px;
+            font-family: monospace;
+            word-break: break-all;
+            color: #00ff88;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #00ff88;
+        }
+
+        .recent-trades {
+            margin-top: 25px;
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .recent-trades h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recent-trades h3::before {
+            content: '??';
+            font-size: 24px;
+        }
+
+        .trades-table {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #f0f0f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #d4edda;
+            color: #155724;
+            display: inline-block;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-icon">??</div>
+                <div class="logo-text">
+                    <h1>User 1 – Corporate Trade Desk</h1>
+                    <p>RBI UTI Reporting • Waterfall Hierarchy • LEI: {{ lei }}</p>
+                </div>
+            </div>
+            <div class="user-section">
+                <div class="lei-display" id="leiDisplay">LEI: {{ lei }}</div>
+                <button class="logout-btn" onclick="window.location.href='/logout'">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="left-panel">
+                <div class="profile">
+                    <div class="avatar">??</div>
+                    <h2>User 1</h2>
+                </div>
+
+                <div class="stats-card">
+                    <div class="stat-row">
+                        <span class="stat-label">Today's Trades</span>
+                        <span class="stat-value" id="todayTrades">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Matched</span>
+                        <span class="stat-value" id="matchedCount">0</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="setPreset('interbank')">?? Interbank</button>
+                    <button class="quick-action-btn" onclick="setPreset('cleared')">?? CCP Cleared</button>
+                    <button class="quick-action-btn" onclick="setPreset('corp')">?? Corporate</button>
+                    <button class="quick-action-btn" onclick="setPreset('etp')">?? ETP</button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel-header">
+                    <h2>?? Report New Trade</h2>
+                    <div class="date" id="currentDateTime"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Counterparty LEI</label>
+                    <select id="counterparty">
+                        <option value="529900VJF1UT24P4TX07">User 1 (529900VJF1UT24P4TX07)</option>
+                        <option value="IN123456789012345678">ICICI Bank (IN123456789012345678)</option>
+                        <option value="US987654321098765432">Axis Bank (US987654321098765432)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Asset Class</label>
+                    <select id="assetClass">
+                        <option>Interest Rate</option>
+                        <option>Foreign Exchange</option>
+                        <option>Credit</option>
+                        <option>Equity</option>
+                        <option>Commodity</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select id="platform">
+                        <option value="OTC">OTC</option>
+                        <option value="ETP">ETP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Role</label>
+                    <select id="role">
+                        <option value="creator">Creator</option>
+                        <option value="receiver">Receiver</option>
+                    </select>
+                </div>
+
+                <div class="waterfall-section">
+                    <h3>RBI Waterfall Settings</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="cleared"> Cleared through CCP
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="crossBorder"> Cross-Border
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="submitBtn">Submit to RBI</button>
+
+                <div id="responseCard" class="response-card"></div>
+            </div>
+        </div>
+
+        <div class="recent-trades">
+            <h3>Recent Trades</h3>
+            <div class="trades-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Counterparty</th>
+                            <th>Asset Class</th>
+                            <th>Status</th>
+                            <th>UTI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTradesBody">
+                        <tr><td colspan="5" style="text-align:center; padding:20px;">No recent trades</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Dashboard loaded');
+        
+        const lei = '{{ lei }}';
+        let recentTrades = JSON.parse(localStorage.getItem('recentTradesUser1') || '[]');
+        
+        // Update clock
+        function updateClock() {
+            document.getElementById('currentDateTime').textContent = new Date().toLocaleString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Load recent trades
+        function updateRecentTrades() {
+            const tbody = document.getElementById('recentTradesBody');
+            if (recentTrades.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px;">No recent trades</td></tr>';
+                return;
+            }
+            tbody.innerHTML = recentTrades.map(t => 
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge"></span></td>
+                    <td><code></code></td>
+                </tr>
+            ).join('');
+            
+            document.getElementById('todayTrades').textContent = recentTrades.length;
+            document.getElementById('matchedCount').textContent = recentTrades.length;
+        }
+        updateRecentTrades();
+
+        // Submit trade
+        document.getElementById('submitBtn').addEventListener('click', async function() {
+            console.log('Submit clicked');
+            
+            const trade = {
+                bank_a_lei: lei,
+                bank_b_lei: document.getElementById('counterparty').value,
+                asset_class: document.getElementById('assetClass').value,
+                is_cleared: document.getElementById('cleared').checked,
+                platform: document.getElementById('platform').value,
+                is_cross_border: document.getElementById('crossBorder').checked,
+                role: document.getElementById('role').value
+            };
+            
+            console.log('Trade:', trade);
+            
+            const responseCard = document.getElementById('responseCard');
+            responseCard.className = 'response-card';
+            responseCard.innerHTML = 'Submitting...';
+            
+            try {
+                const res = await fetch('/api/submit-trade', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(trade)
+                });
+                
+                const data = await res.json();
+                console.log('Response:', data);
+                
+                if (res.ok) {
+                    responseCard.className = 'response-card success';
+                    responseCard.innerHTML = 
+                        <strong>? Trade Submitted Successfully!</strong><br><br>
+                        <div class="uti-box">
+                            <div style="color: #64ffda; font-size: 12px;">GENERATED UTI:</div>
+                            <div class="uti-value"></div>
+                            <div style="margin-top: 10px; font-size: 12px;">Generator: </div>
+                        </div>
+                    ;
+                    
+                    // Save to recent trades
+                    recentTrades.unshift({
+                        time: new Date().toLocaleTimeString(),
+                        counterparty: trade.bank_b_lei.substring(0, 8) + '...',
+                        assetClass: trade.asset_class,
+                        status: 'MATCHED',
+                        uti: data.uti.substring(0, 16) + '...'
+                    });
+                    localStorage.setItem('recentTradesUser1', JSON.stringify(recentTrades.slice(0, 5)));
+                    updateRecentTrades();
+                } else {
+                    throw new Error(data.detail || 'Submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                responseCard.className = 'response-card error';
+                responseCard.innerHTML = <strong>? Error:</strong> ;
+            }
+        });
+
+        // Quick action presets
+        function setPreset(type) {
+            if (type === 'interbank') {
+                document.getElementById('counterparty').value = '529900VJF1UT24P4TX07';
+                document.getElementById('assetClass').value = 'Interest Rate';
+                document.getElementById('platform').value = 'OTC';
+                document.getElementById('role').value = 'creator';
+                document.getElementById('cleared').checked = false;
+                document.getElementById('crossBorder').checked = false;
+            } else if (type === 'cleared') {
+                document.getElementById('cleared').checked = true;
+            } else if (type === 'corp') {
+                document.getElementById('counterparty').value = 'IN123456789012345678';
+                document.getElementById('assetClass').value = 'Foreign Exchange';
+            } else if (type === 'etp') {
+                document.getElementById('platform').value = 'ETP';
+            }
+        }
+    </script>
+</body>
+</html>

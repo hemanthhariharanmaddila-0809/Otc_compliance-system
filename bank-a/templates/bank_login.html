@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank A Login</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { margin-top: 0; color: #1e3a8a; }
+        label { display: block; margin: 1rem 0 0.5rem; font-weight: 600; }
+        input[type=text] { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 4px; font-size: 1rem; }
+        button { width: 100%; padding: 0.75rem; background: #1e3a8a; color: white; border: none; border-radius: 4px; font-size: 1rem; cursor: pointer; margin-top: 1.5rem; }
+        button:hover { background: #2563eb; }
+        .error { color: #dc2626; background: #fee2e2; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+        .sample { margin-top: 2rem; font-size: 0.9rem; color: #4b5563; border-top: 1px solid #e5e7eb; padding-top: 1rem; }
+        .sample ul { list-style: none; padding: 0; }
+        .sample li { font-family: monospace; background: #f3f4f6; padding: 0.25rem 0.5rem; margin: 0.25rem 0; border-radius: 4px; }
+        .badge { display: inline-block; background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Bank A Portal - RBI 2027 Compliance</h2>
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="post" action="/login">
+            <label for="lei">Legal Entity Identifier (LEI)</label>
+            <input type="text" id="lei" name="lei" placeholder="20-character LEI" required pattern="[A-Z0-9]{20}" title="Enter a 20-character uppercase LEI">
+            <button type="submit">Login</button>
+        </form>
+        <div class="badge">2027 Compliance Ready</div>
+        <div class="sample">
+            <p><strong>Sample Valid LEIs (ISSUED status):</strong></p>
+            <ul>
+                <li>004PRMDIQ7EVMINDAWH7</li>
+                <li>006VV0LMT5EJX63ZZY5U</li>
+                <li>00UPCDJXVQNVD3MOLQKW</li>
+                <li>00VJWK81LLU0VGCGFQTV</li>
+                <li>014BLCSSKXPBO6R124LY</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
